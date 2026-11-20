@@ -212,12 +212,12 @@ export default function Home() {
       <section className="section benefits-section" id="why-us">
         <div className="shell">
           <SectionHeading title="Why Choose Us?" />
-          <div className="benefits-grid" tabIndex={0} aria-label="Why choose us benefits">
+          <div className="benefits-grid" role="group" tabIndex={0} aria-label="Why choose us benefits">
             {benefits.map((benefit, index) => (
               <article className={`benefit-card${index === benefits.length - 1 ? " featured" : ""}`} key={benefit.label} tabIndex={0}>
                 <span className="benefit-index">0{index + 1}</span>
                 <div className="benefit-icon">
-                  <Image src={benefit.icon} alt="" aria-hidden="true" />
+                  <Image src={{ ...benefit.icon, src: benefit.icon.src.replaceAll(" ", "%20") }} alt="" aria-hidden="true" />
                 </div>
                 <h3>{benefit.label}</h3>
               </article>
@@ -229,13 +229,13 @@ export default function Home() {
       <section className="section testimonials-section" id="testimonials">
         <div className="shell">
           <SectionHeading eyebrow="TESTIMONIALS" title="What Our Clients Say" light />
-          <div className="testimonial-grid" tabIndex={0} aria-label="Client testimonials">
-            {testimonials.map((testimonial, index) => (
-              <article className="testimonial-card" key={testimonial.name}>
+          <div className="testimonial-grid" role="group" tabIndex={0} aria-label="Client testimonials">
+            {testimonials.map((testimonial) => (
+              <figure className="testimonial-card" key={testimonial.name}>
                 <div className={`avatar avatar-${testimonial.position}`} role="img" aria-label={`${testimonial.name} client portrait`} />
                 <blockquote>{testimonial.quote}</blockquote>
-                <p>{testimonial.name}</p>
-              </article>
+                <figcaption>{testimonial.name}</figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -286,12 +286,12 @@ export default function Home() {
             <h2>Contact Us</h2>
             <a className="footer-contact" href="mailto:info@rentalsindholera.com"><Icon name="mail" /> <span>info@rentalsindholera.com</span></a>
             <a className="footer-contact" href="tel:+918448094508"><Icon name="phone" /> <span>+91 84 48 09 45 08</span></a>
-            <div className="footer-socials" aria-label="Social media links">
+            <nav className="footer-socials" aria-label="Social media links">
               <a href="https://www.instagram.com/rentals_in_dholera/" target="_blank" rel="noreferrer">Instagram</a>
               <a href="https://www.facebook.com/profile.php?id=61583265159985" target="_blank" rel="noreferrer">Facebook</a>
               <a href="https://www.linkedin.com/company/bookmyassetss/" target="_blank" rel="noreferrer">LinkedIn</a>
               <a href="https://www.youtube.com/@BookMyAssets" target="_blank" rel="noreferrer">YouTube</a>
-            </div>
+            </nav>
           </div>
 
           <nav className="footer-column footer-policies" aria-label="Policy links">

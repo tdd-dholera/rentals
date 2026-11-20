@@ -28,8 +28,8 @@ export default function PrivacyPolicyPage() {
           </div>
         </section>
 
-        <section className="policy-body">
-          <article className="policy-content">
+        <div className="policy-body">
+          <div className="policy-content">
             <div className="policy-introduction">
               <p>At Rental in Dholera, we respect your privacy and are committed to protecting the personal information you share with us.</p>
               <p>This Privacy Policy explains how we collect, use and protect your information when you visit our website, contact us, or use our services related to Dholera property investment, villa construction and rental assistance.</p>
@@ -130,8 +130,8 @@ export default function PrivacyPolicyPage() {
                 <span>8/8 Dogran Street, Near Hoti Mardaan Gurudwara, Patiala, 147001</span>
               </address>
             </section>
-          </article>
-        </section>
+          </div>
+        </div>
       </main>
 
       <footer className="policy-footer">

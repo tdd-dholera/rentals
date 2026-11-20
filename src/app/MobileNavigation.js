@@ -34,10 +34,11 @@ export default function MobileNavigation() {
       onKeyDown={handleKeyDown}
       onToggle={(event) => setIsOpen(event.currentTarget.open)}
     >
-      <summary aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen}>
-        <span />
-        <span />
-        <span />
+      <summary>
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span className="sr-only">{isOpen ? "Close navigation" : "Open navigation"}</span>
       </summary>
       <nav aria-label="Mobile navigation">
         {links.map((link) => (

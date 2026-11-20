@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import choosePlotImage from "@/assets/Choose-Plot.webp";
 import villaImage from "@/assets/villa .webp";
@@ -39,6 +39,8 @@ export default function ProcessSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
   const didSwipe = useRef(false);
+  const activeCardButton = useRef(null);
+  const restoreCardFocus = useRef(false);
   const nextIndex = (activeIndex + 1) % steps.length;
 
   const showPrevious = () => setActiveIndex((current) => (current - 1 + steps.length) % steps.length);
@@ -55,11 +57,19 @@ export default function ProcessSection() {
     setTouchStart(null);
   };
 
-  const handleCardClick = () => {
-    if (didSwipe.current) {
+  useEffect(() => {
+    if (restoreCardFocus.current) {
+      restoreCardFocus.current = false;
+      activeCardButton.current?.focus({ preventScroll: true });
+    }
+  }, [activeIndex]);
+
+  const handleCardClick = (event) => {
+    if (event.detail > 0 && didSwipe.current) {
       didSwipe.current = false;
       return;
     }
+    restoreCardFocus.current = event.detail === 0;
     showNext();
   };
 
@@ -85,20 +95,7 @@ export default function ProcessSection() {
           {steps.map((step, index) => {
             const state = index === activeIndex ? " is-active" : index === nextIndex ? " is-next" : " is-hidden";
             return (
-              <article
-                className={`process-card${state}`}
-                key={step.number}
-                role={index === activeIndex ? "button" : undefined}
-                tabIndex={index === activeIndex ? 0 : -1}
-                onClick={index === activeIndex ? handleCardClick : undefined}
-                onKeyDown={index === activeIndex ? (event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    showNext();
-                  }
-                } : undefined}
-                aria-label={index === activeIndex ? `${step.label}. Tap to show the next step.` : undefined}
-              >
+              <article className={`process-card${state}`} key={step.number}>
                 <div className="process-image">
                   <Image src={step.image} alt={step.label} fill sizes="(max-width: 760px) 100vw, 33vw" />
                   <span className="process-number">{step.number}</span>
@@ -108,6 +105,15 @@ export default function ProcessSection() {
                   <h3>{step.label}</h3>
                 </div>
                 {index < steps.length - 1 ? <span className="process-connector" aria-hidden="true"><Arrow /></span> : null}
+                {index === activeIndex && (
+                  <button
+                    className="process-card-action"
+                    type="button"
+                    ref={activeCardButton}
+                    onClick={handleCardClick}
+                    aria-label={`${step.label}. Show next step.`}
+                  />
+                )}
               </article>
             );
           })}
@@ -115,7 +121,7 @@ export default function ProcessSection() {
 
         <div className="process-mobile-controls">
           <button className="process-slider-button" type="button" onClick={(event) => { event.stopPropagation(); showPrevious(); }} aria-label="Previous step"><Arrow previous /></button>
-          <div className="process-mobile-dots" aria-label={`Step ${activeIndex + 1} of ${steps.length}`}>
+          <div className="process-mobile-dots" role="group" aria-label={`Step ${activeIndex + 1} of ${steps.length}`}>
             {steps.map((step, index) => (
               <button
                 className={index === activeIndex ? "is-active" : ""}

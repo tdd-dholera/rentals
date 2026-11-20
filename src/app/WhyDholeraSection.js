@@ -122,7 +122,7 @@ export default function WhyDholeraSection() {
           <div className="why-carousel-panel">
             <div className="why-carousel-top">
               <p>Reasons to Explore</p>
-              <div className="carousel-controls" aria-label="Reason card controls">
+              <div className="carousel-controls" role="group" aria-label="Reason card controls">
                 <button type="button" onClick={() => moveCarousel(-1)} aria-label="Show previous reasons">
                   <ArrowIcon previous />
                 </button>

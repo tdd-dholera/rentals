@@ -613,6 +613,15 @@ svg {
   user-select: none;
 }
 
+.process-card-action {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
 .process-image {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -900,17 +909,17 @@ svg {
   opacity: 1;
 }
 
-.process-card:is(:hover, :focus-visible, :active) {
+.process-card:is(:hover, :active, :has(.process-card-action:focus-visible)) {
   z-index: 2;
   transform: translateY(-8px);
   box-shadow: 0 28px 54px rgba(8, 23, 36, 0.3);
 }
 
-.process-card:is(:hover, :focus-visible, :active) .process-image img {
+.process-card:is(:hover, :active, :has(.process-card-action:focus-visible)) .process-image img {
   transform: scale(1.06);
 }
 
-.process-card:focus-visible {
+.process-card-action:focus-visible {
   outline: 3px solid var(--main);
   outline-offset: 5px;
 }
@@ -1004,7 +1013,7 @@ svg {
   line-height: 1.65;
 }
 
-.testimonial-card > p {
+.testimonial-card > figcaption {
   margin: 0;
   font-size: 14px;
   font-weight: 750;
@@ -1614,7 +1623,7 @@ body.modal-open {
   .mobile-nav summary::-webkit-details-marker {
     display: none;
   }
-  .mobile-nav summary span {
+  .mobile-nav summary > [aria-hidden="true"] {
     width: 23px;
     height: 2px;
     border-radius: 999px;

@@ -23,9 +23,9 @@ export default function PolicyPageShell({ title, children }) {
           </div>
         </section>
 
-        <section className="policy-body">
-          <article className="policy-content">{children}</article>
-        </section>
+        <div className="policy-body">
+          <div className="policy-content">{children}</div>
+        </div>
       </main>
 
       <footer className="policy-footer">
