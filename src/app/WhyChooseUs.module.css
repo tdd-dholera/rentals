@@ -1,0 +1,257 @@
+.section {
+  --card-ink: #102824;
+  --card-copy: #30403f;
+  --card-border: #d8dbd1;
+  --feature-surface: #edf1e2;
+  padding-block: clamp(32px, 4vw, 48px);
+  background: #f9f8f3;
+  color: var(--card-ink);
+}
+
+.heading {
+  margin-bottom: 20px;
+}
+
+.heading::before {
+  display: block;
+  width: 62px;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: #b2c894;
+  content: "";
+}
+
+.heading h1 {
+  margin: 0;
+  color: var(--surface-ink);
+  font-size: var(--section-heading-size);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.heading p {
+  max-width: 54ch;
+  margin: 8px 0 0;
+  color: var(--card-copy);
+  font-size: var(--body-copy-size);
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+.icon {
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: 23%;
+  background: #e4edd2;
+}
+
+.icon svg {
+  width: 62%;
+  height: 62%;
+  stroke-width: 1.45;
+}
+
+.copy h3 {
+  margin: 0;
+  font-size: var(--body-copy-size);
+  font-weight: 580;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.copy p {
+  margin: 4px 0 0;
+  color: var(--card-copy);
+  font-size: var(--body-copy-size);
+  line-height: 1.35;
+}
+
+.feature,
+.compact {
+  grid-column: 1 / -1;
+}
+
+.compact {
+  align-items: center;
+}
+
+.feature {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(140px, 30vw, 175px);
+  overflow: hidden;
+  gap: 12px;
+  padding: 16px;
+  border: 0;
+  background: var(--feature-surface);
+}
+
+.feature .icon {
+  width: 40px;
+  background: #d9e7c2;
+}
+
+.feature h3 {
+  max-width: 13ch;
+  font-size: calc(var(--body-copy-size) + 4px);
+}
+
+.feature p {
+  max-width: min(21ch, 43vw);
+  margin-top: 6px;
+}
+
+.artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 47%;
+  mask-image: linear-gradient(to right, transparent, #000 38%);
+}
+
+.artwork img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.market {
+  min-height: clamp(150px, 32vw, 185px);
+}
+
+.market .artwork {
+  mask-image: linear-gradient(to right, transparent, #000 52%);
+}
+
+.rental .icon svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 639px) {
+  .heading {
+    margin-bottom: 16px;
+  }
+
+  .grid {
+    gap: 8px;
+  }
+
+  .compact {
+    padding-block: 8px;
+  }
+
+  .feature {
+    padding-block: 14px;
+  }
+
+  .paired {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .paired .icon {
+    width: 28px;
+  }
+
+  .paired .copy {
+    display: contents;
+  }
+
+  .paired p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .compact {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows:
+      minmax(164px, auto)
+      repeat(2, minmax(88px, auto));
+    grid-template-areas:
+      "diligence diligence team construction"
+      "rental process market market"
+      "guidance support market market";
+    gap: 14px;
+  }
+
+  .diligence { grid-area: diligence; }
+  .team { grid-area: team; }
+  .construction { grid-area: construction; }
+  .rental { grid-area: rental; }
+  .process { grid-area: process; }
+  .guidance { grid-area: guidance; }
+  .support { grid-area: support; }
+  .market { grid-area: market; }
+
+  .card {
+    padding: 12px;
+  }
+
+  .compact {
+    align-items: flex-start;
+  }
+
+  .paired {
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+
+  .paired .icon {
+    width: 38px;
+  }
+
+  .feature {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .feature .icon {
+    width: 44px;
+  }
+
+  .feature p {
+    max-width: 23ch;
+  }
+
+  .artwork {
+    width: 46%;
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import abcdBuildingImage from "@/assets/abcd-building.webp";
 import airportDholeraImage from "@/assets/airport-dholera.webp";
@@ -8,138 +8,95 @@ import expresswayDholeraImage from "@/assets/expressway-dholera.webp";
 import renewDholeraImage from "@/assets/renew-dholera.webp";
 import tataGateDholeraImage from "@/assets/tata-gate-dholera.webp";
 
-const imageSlides = [
+const chapters = [
   {
-    src: abcdBuildingImage,
-    alt: "ABCD Building in Dholera",
-    label: "ABCD Building",
+    number: "01",
+    title: "ABCD Building",
+    image: abcdBuildingImage,
+    alt: "Exterior of the ABCD Building in Dholera",
+    description: "Explore the planning behind Dholera Smart City, including its designated residential, commercial and industrial zones.",
   },
   {
-    src: airportDholeraImage,
-    alt: "Dholera International Airport development",
-    label: "Dholera International Airport",
+    number: "02",
+    title: "Dholera International Airport",
+    image: airportDholeraImage,
+    alt: "View of the Dholera International Airport development",
+    description: "See how Dholera International Airport fits into the region's long-term plans for air connectivity.",
   },
   {
-    src: expresswayDholeraImage,
-    alt: "Ahmedabad Dholera Expressway",
-    label: "Ahmedabad Dholera Expressway",
+    number: "03",
+    title: "Ahmedabad Dholera Expressway",
+    image: expresswayDholeraImage,
+    alt: "Aerial view of the Ahmedabad Dholera Expressway",
+    description: "The Ahmedabad Dholera Expressway is a key road link between Ahmedabad and Dholera, connecting the region to a major business centre.",
   },
   {
-    src: renewDholeraImage,
-    alt: "ReNew development in Dholera",
-    label: "ReNew Power",
+    number: "04",
+    title: "ReNew Power",
+    image: renewDholeraImage,
+    alt: "View of the ReNew development in Dholera",
+    description: "ReNew Power offers a look at the role of clean energy in Dholera's industrial development.",
   },
   {
-    src: tataGateDholeraImage,
-    alt: "Tata facility entrance in Dholera",
-    label: "Tata Semiconductor",
+    number: "05",
+    title: "Tata Semiconductor",
+    image: tataGateDholeraImage,
+    alt: "Entrance to the Tata facility in Dholera",
+    description: "Tata's semiconductor project is part of Dholera's plans to attract advanced manufacturing and grow its industrial base.",
   },
 ];
 
-const reasons = [
-  { text: "India's First Greenfield Smart City" },
-  { text: "Government backed infrastructure development" },
-  { text: "6 Lakh+ crore industrial investments" },
-  { text: "Semiconductor Hub" },
-  { text: "Planned residential and commercial zones" },
-  { text: "Plug and play infrastructure" },
-  { text: "Growing employment and business potential" },
-  { text: "Long term property appreciation potential" },
-];
-
-function ArrowIcon({ previous = false }) {
-  return (
-    <svg className={previous ? "is-previous" : ""} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
+const chapterCount = String(chapters.length).padStart(2, "0");
 
 export default function WhyDholeraSection() {
-  const railRef = useRef(null);
-  const [activeImage, setActiveImage] = useState(0);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) return undefined;
-
-    const slideshow = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % imageSlides.length);
-    }, 4000);
-
-    return () => window.clearInterval(slideshow);
-  }, []);
-
-  const moveCarousel = (direction) => {
-    const rail = railRef.current;
-    const card = rail?.querySelector("li");
-
-    if (!rail || !card) return;
-
-    const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 18;
-    const step = card.offsetWidth + gap;
-    const currentIndex = Math.round(rail.scrollLeft / step);
-    const maxIndex = Math.max(0, Math.ceil((rail.scrollWidth - rail.clientWidth) / step));
-    const targetIndex = direction > 0
-      ? (currentIndex >= maxIndex ? 0 : currentIndex + 1)
-      : (currentIndex <= 0 ? maxIndex : currentIndex - 1);
-    const isWrapping = Math.abs(targetIndex - currentIndex) > 1;
-
-    rail.scrollTo({ left: targetIndex * step, behavior: isWrapping ? "auto" : "smooth" });
-  };
+  const [activeIndex, setActiveIndex] = useState(2);
+  const chapter = chapters[activeIndex];
 
   return (
-    <section className="section why-section" id="why-dholera">
+    <section className="section why-section" id="why-dholera" aria-labelledby="why-dholera-title">
       <div className="shell">
         <div className="why-heading-row">
           <div className="section-heading">
-            <h2>Why Dholera?</h2>
+            <h1 id="why-dholera-title" className="section-title">Why Dholera?</h1>
             <span aria-hidden="true" />
           </div>
-          <p>Explore the planning, infrastructure and business drivers shaping Dholera's long term growth potential.</p>
+          <p>Explore the planning, infrastructure and business drivers shaping Dholera's long-term growth potential.</p>
         </div>
 
-        <div className="why-carousel-layout">
-          <div className="why-image-panel" role="group" aria-roledescription="carousel" aria-label="Dholera development images">
-            {imageSlides.map((slide, index) => (
-              <Image
-                className={`why-image-slide${index === activeImage ? " is-active" : ""}`}
-                key={slide.label}
-                src={slide.src}
-                alt={index === activeImage ? slide.alt : ""}
-                fill
-                sizes="(max-width: 760px) calc(100vw - 28px), 42vw"
-              />
+        <div className="why-chapter-layout">
+          <div className="why-chapter-nav" role="group" aria-label="Why Dholera chapters">
+            {chapters.map(({ number, title }, index) => (
+              <button
+                type="button"
+                key={number}
+                aria-label={number + ", " + title}
+                aria-pressed={index === activeIndex}
+                aria-controls="why-chapter-caption"
+                onClick={() => setActiveIndex(index)}
+              >
+                {number}
+              </button>
             ))}
-            <div className="why-image-shade" aria-hidden="true" />
-            <div className="why-image-meta" aria-live="polite">
-              <span>0{activeImage + 1} / 0{imageSlides.length}</span>
-              <p>{imageSlides[activeImage].label}</p>
+          </div>
+
+          <div className="why-chapter-image">
+            <Image
+              key={chapter.number}
+              src={chapter.image}
+              alt={chapter.alt}
+              fill
+              sizes="(max-width: 548px) calc(100vw - 28px), (max-width: 760px) 520px, (max-width: 1300px) 40vw, 520px"
+            />
+            <div className="why-image-meta" aria-hidden="true">
+              <span>{chapter.number} / {chapterCount}</span>
+              <p>{chapter.title}</p>
             </div>
           </div>
 
-          <div className="why-carousel-panel">
-            <div className="why-carousel-top">
-              <p>Reasons to Explore</p>
-              <div className="carousel-controls" role="group" aria-label="Reason card controls">
-                <button type="button" onClick={() => moveCarousel(-1)} aria-label="Show previous reasons">
-                  <ArrowIcon previous />
-                </button>
-                <button type="button" onClick={() => moveCarousel(1)} aria-label="Show next reasons">
-                  <ArrowIcon />
-                </button>
-              </div>
-            </div>
-
-            <ul className="why-carousel-rail" ref={railRef} tabIndex={0} aria-label="Reasons to consider Dholera">
-              {reasons.map((reason, index) => (
-                <li className="why-reason-card" key={reason.text}>
-                  <span>0{index + 1}</span>
-                  <p>{reason.text}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="why-chapter-caption" id="why-chapter-caption" aria-live="polite" aria-atomic="true">
+            <p className="why-chapter-count" aria-hidden="true"><strong>{chapter.number}</strong> / {chapterCount}</p>
+            <h3>{chapter.title}</h3>
+            <p className="why-chapter-description">{chapter.description}</p>
           </div>
         </div>
       </div>

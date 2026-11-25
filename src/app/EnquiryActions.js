@@ -2,7 +2,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 const whatsappNumber = "918448094508";
 
@@ -14,6 +14,12 @@ const formSource = "Rentals in Dholera";
 const recaptchaSiteKey =
   process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
+const EnquiryFormContext = createContext(null);
+
+export function useEnquiryForm() {
+  return useContext(EnquiryFormContext);
+}
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -22,7 +28,36 @@ function ArrowIcon() {
   );
 }
 
-export default function EnquiryActions() {
+export default function EnquiryActions({ primaryAction }) {
+  const openForm = useEnquiryForm();
+
+  return (
+    <div className="hero-actions">
+      {primaryAction}
+      <button
+        className={primaryAction ? "button button-ghost" : "button button-main"}
+        type="button"
+        aria-haspopup="dialog"
+        onClick={(event) => openForm(event.currentTarget)}
+      >
+        {primaryAction ? "Request a Call Back" : <>Explore <ArrowIcon /></>}
+      </button>
+
+      {!primaryAction && (
+        <a
+          className="button button-ghost"
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Talk to Our Team
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function EnquiryFormProvider({ children }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const [isSubmitting, setIsSubmitting] =
@@ -51,6 +86,8 @@ export default function EnquiryActions() {
 
   const closeTimerRef =
     useRef(null);
+
+  const returnFocusRef = useRef(null);
 
   const cleanPhone =
     phoneValue.replace(/\D/g, "");
@@ -94,6 +131,13 @@ export default function EnquiryActions() {
       );
     };
   }, [isOpen, isSubmitting]);
+
+  useEffect(() => {
+    if (isOpen || !returnFocusRef.current) return;
+
+    returnFocusRef.current.focus({ preventScroll: true });
+    returnFocusRef.current = null;
+  }, [isOpen]);
 
   /*
    * Cleanup success-close timer.
@@ -231,7 +275,10 @@ export default function EnquiryActions() {
       null;
   };
 
-  const openForm = () => {
+  const openForm = (returnFocusTo) => {
+    if (isOpen) return;
+
+    returnFocusRef.current = returnFocusTo;
     /*
      * Clear any old timer.
      */
@@ -414,7 +461,8 @@ export default function EnquiryActions() {
   };
 
   return (
-    <>
+    <EnquiryFormContext.Provider value={openForm}>
+      {children}
       {/*
        * Load reCAPTCHA only after
        * user enters valid details.
@@ -442,28 +490,6 @@ export default function EnquiryActions() {
           }}
         />
       ) : null}
-
-      <div className="hero-actions">
-        <button
-          className="button button-main"
-          type="button"
-          onClick={openForm}
-        >
-          Explore
-          <ArrowIcon />
-        </button>
-
-        <a
-          className="button button-ghost"
-          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-            whatsappMessage
-          )}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Talk to Our Team
-        </a>
-      </div>
 
       {isOpen ? (
         <div
@@ -630,6 +656,6 @@ export default function EnquiryActions() {
           </section>
         </div>
       ) : null}
-    </>
+    </EnquiryFormContext.Provider>
   );
 }

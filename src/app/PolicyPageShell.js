@@ -18,7 +18,7 @@ export default function PolicyPageShell({ title, children }) {
         <section className="policy-hero">
           <div className="shell policy-hero-content">
             <p>Legal Information</p>
-            <h1>{title}</h1>
+            <h1 className="section-title">{title}</h1>
             <p className="policy-updated">Last Updated: <time dateTime="2026-08-29">29 August 2026</time></p>
           </div>
         </section>

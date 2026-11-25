@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -9,131 +9,104 @@ import earnRentalImage from "@/assets/rental-income.webp";
 const steps = [
   {
     number: "01",
-    label: "Choose Your Plot",
-    description: "Select a well located plot aligned with your budget and rental goals.",
+    label: "Buy a Plot",
     image: choosePlotImage,
+    imageAlt: "Aerial view of marked plots beside a divided road",
   },
   {
     number: "02",
-    label: "Build Your Villa",
-    description: "Create a modern, tenant ready home with practical planning support.",
+    label: "Build your villa",
     image: villaImage,
+    imageAlt: "Two-storey villa with a balcony and landscaped entrance",
   },
   {
     number: "03",
     label: "Earn Rental Income",
-    description: "Position your completed property for tenants and recurring rental returns.",
     image: earnRentalImage,
+    imageAlt: "Hands holding rupee notes beside a model house and a rental income bag",
   },
 ];
 
-function Arrow({ previous = false }) {
+function MobileJourney() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const journeyRef = useRef(null);
+
+  useEffect(() => {
+    const journey = journeyRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      journey.toggleAttribute("data-in-view", entry.isIntersecting);
+    });
+    observer.observe(journey);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <svg className={previous ? "is-previous" : ""} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
+    <ol className="process-journey" role="list" ref={journeyRef}>
+      {steps.map((step, index) => {
+        const expanded = index === activeIndex;
+        const panelId = `process-journey-panel-${step.number}`;
+
+        return (
+          <li className="process-journey-step" key={step.number}>
+            <h3>
+              <button
+                className="process-journey-button"
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                aria-disabled={expanded ? true : undefined}
+                onClick={() => setActiveIndex(index)}
+              >
+                <span className="process-journey-number" aria-hidden="true">{step.number}</span>
+                <span className="process-journey-title">
+                  <span className="process-journey-label">{step.label}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </button>
+            </h3>
+            <div className="process-journey-panel" id={panelId} hidden={!expanded}>
+              <div className="process-image">
+                <Image src={step.image} alt={step.imageAlt} fill sizes="min(calc(100vw - 84px), 564px)" />
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
 export default function ProcessSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const didSwipe = useRef(false);
-  const activeCardButton = useRef(null);
-  const restoreCardFocus = useRef(false);
-  const nextIndex = (activeIndex + 1) % steps.length;
-
-  const showPrevious = () => setActiveIndex((current) => (current - 1 + steps.length) % steps.length);
-  const showNext = () => setActiveIndex((current) => (current + 1) % steps.length);
-
-  const handleTouchEnd = (event) => {
-    if (touchStart === null) return;
-    const distance = event.changedTouches[0].clientX - touchStart;
-    if (Math.abs(distance) > 45) {
-      didSwipe.current = true;
-      if (distance < 0) showNext();
-      else showPrevious();
-    }
-    setTouchStart(null);
-  };
-
-  useEffect(() => {
-    if (restoreCardFocus.current) {
-      restoreCardFocus.current = false;
-      activeCardButton.current?.focus({ preventScroll: true });
-    }
-  }, [activeIndex]);
-
-  const handleCardClick = (event) => {
-    if (event.detail > 0 && didSwipe.current) {
-      didSwipe.current = false;
-      return;
-    }
-    restoreCardFocus.current = event.detail === 0;
-    showNext();
-  };
-
   return (
-    <section className="section process-section" id="start">
+    <section className="section process-section" id="start" aria-labelledby="process-title">
       <div className="shell">
         <div className="process-heading">
           <div className="section-heading light">
-            <p>Simple 3 Step Journey</p>
-            <h2>Start Your Rental Income Today</h2>
+            <h1 id="process-title" className="section-title">Start your rental income today</h1>
+            <p className="mt-3! mb-0! text-base! tracking-normal! normal-case!">in 3 easy steps</p>
             <span aria-hidden="true" />
           </div>
         </div>
 
-        <div
-          className="process-grid"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Rental income journey"
-          onTouchStart={(event) => { didSwipe.current = false; setTouchStart(event.touches[0].clientX); }}
-          onTouchEnd={handleTouchEnd}
-        >
-          {steps.map((step, index) => {
-            const state = index === activeIndex ? " is-active" : index === nextIndex ? " is-next" : " is-hidden";
-            return (
-              <article className={`process-card${state}`} key={step.number}>
-                <div className="process-image">
-                  <Image src={step.image} alt={step.label} fill sizes="(max-width: 760px) 100vw, 33vw" />
-                  <span className="process-number">{step.number}</span>
-                </div>
-                <div className="process-card-body">
-                  <span className="process-step-label">Step {index + 1}</span>
-                  <h3>{step.label}</h3>
-                </div>
-                {index < steps.length - 1 ? <span className="process-connector" aria-hidden="true"><Arrow /></span> : null}
-                {index === activeIndex && (
-                  <button
-                    className="process-card-action"
-                    type="button"
-                    ref={activeCardButton}
-                    onClick={handleCardClick}
-                    aria-label={`${step.label}. Show next step.`}
-                  />
-                )}
-              </article>
-            );
-          })}
-        </div>
+        <MobileJourney />
 
-        <div className="process-mobile-controls">
-          <button className="process-slider-button" type="button" onClick={(event) => { event.stopPropagation(); showPrevious(); }} aria-label="Previous step"><Arrow previous /></button>
-          <div className="process-mobile-dots" role="group" aria-label={`Step ${activeIndex + 1} of ${steps.length}`}>
-            {steps.map((step, index) => (
-              <button
-                className={index === activeIndex ? "is-active" : ""}
-                type="button"
-                key={step.number}
-                onClick={(event) => { event.stopPropagation(); setActiveIndex(index); }}
-                aria-label={`Show step ${index + 1}: ${step.label}`}
-                aria-current={index === activeIndex ? "step" : undefined}
-              />
-            ))}
-          </div>
-          <button className="process-slider-button" type="button" onClick={(event) => { event.stopPropagation(); showNext(); }} aria-label="Next step"><Arrow /></button>
+        <div className="process-grid" id="process-track">
+          {steps.map((step, index) => (
+            <article className="process-card" key={step.number}>
+              <div className="process-image">
+                <Image src={step.image} alt={step.imageAlt} fill sizes="33vw" />
+                <span className="process-number" aria-hidden="true">{step.number}</span>
+              </div>
+              <div className="process-card-body">
+                <h3 className="m-0!">{step.label}</h3>
+              </div>
+              {index < steps.length - 1 ? (
+                <span className="process-connector" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              ) : null}
+            </article>
+          ))}
         </div>
       </div>
     </section>

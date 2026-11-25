@@ -1,6 +1,8 @@
 import { Geist } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import FloatingHelp from "./FloatingHelp";
+import { EnquiryFormProvider } from "./EnquiryActions";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -49,7 +51,8 @@ export default function RootLayout({ children }) {
     height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
           }}
         />
-        {children}
+        <EnquiryFormProvider>{children}</EnquiryFormProvider>
+        <FloatingHelp />
       </body>
     </html>
   );

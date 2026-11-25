@@ -8,6 +8,11 @@ export default function sitemap() {
       priority: 1,
     },
     {
+      url: `${baseUrl}/dholera`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/privacy-policy`,
       changeFrequency: "yearly",
       priority: 0.3,
