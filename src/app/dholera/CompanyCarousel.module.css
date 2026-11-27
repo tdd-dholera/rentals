@@ -13,7 +13,9 @@
 
 .header h2 {
   margin: 0;
-  font-size: clamp(25px, 4vw, var(--section-heading-size));
+  font-size: var(--section-heading-size);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .header p {

@@ -276,6 +276,16 @@
   line-height: 1.65;
 }
 
+@media (max-width: 760px) {
+  .overview :global(.section-heading) {
+    margin-bottom: 0;
+  }
+
+  .intro {
+    margin-top: 12px;
+  }
+}
+
 .overviewMedia {
   position: relative;
   aspect-ratio: 2.25;
@@ -555,8 +565,8 @@
 
 .connectivity h2 {
   margin: 0 0 clamp(20px, 3vw, 36px);
-  font-size: clamp(15px, 4.85vw, var(--section-heading-size));
-  line-height: 1.1;
+  font-size: var(--section-heading-size);
+  line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
