@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const rotationDelay = 4500;
@@ -30,12 +29,6 @@ export default function TestimonialCarousel({ testimonials }) {
   const total = testimonials.length;
   const canRotate = total > 1;
   const reviews = canRotate ? [...testimonials, ...testimonials.slice(0, maxVisibleReviews)] : testimonials;
-  const progress = (
-    <span className="testimonial-progress" aria-hidden="true">
-      <span style={{ width: `${((activeIndex + 1) / Math.max(1, total)) * 100}%` }} />
-    </span>
-  );
-
   useEffect(() => {
     const track = trackRef.current;
     let settleTimer;
@@ -98,12 +91,6 @@ export default function TestimonialCarousel({ testimonials }) {
       role="group"
       aria-roledescription="carousel"
       aria-label="Client testimonials"
-      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-      }}
     >
       <div
         className="testimonial-track"
@@ -113,8 +100,12 @@ export default function TestimonialCarousel({ testimonials }) {
         role="group"
         aria-label="Client review cards"
         style={{ "--review-count": Math.max(1, total) }}
+        onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
       >
-        {reviews.map(({ quote, name, photo, generatedPortrait }, index) => {
+        {reviews.map(({ quote, name }, index) => {
           const repeated = index >= total;
 
           return (
@@ -123,44 +114,24 @@ export default function TestimonialCarousel({ testimonials }) {
               key={`${repeated ? "repeat" : "review"}-${name}-${quote}`}
               aria-hidden={repeated || undefined}
             >
-              {photo ? (
-                <div className="testimonial-photo">
-                  <Image
-                    src={photo}
-                    alt=""
-                    fill
-                    sizes="(max-width: 699px) calc(100vw - 40px), (max-width: 899px) calc(50vw - 30px), (max-width: 1080px) calc((100vw - 80px) / 3), 334px"
-                  />
-                </div>
-              ) : (
-                <div className="testimonial-photo testimonial-initials" aria-hidden="true">
-                  <span>
-                    {name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}
-                  </span>
-                </div>
-              )}
+              <span className="testimonial-quote-mark" aria-hidden="true">“</span>
               <blockquote className="testimonial-copy">{quote}</blockquote>
-              <figcaption>
-                <span>{name}</span>
-              </figcaption>
+              <figcaption>{name}</figcaption>
             </figure>
           );
         })}
       </div>
 
       {canRotate && (
-        <div className="testimonial-progress-row">
-          {allowsMotion ? (
-            <button
-              className="testimonial-progress-toggle"
-              type="button"
-              aria-label={autoEnabled ? "Pause automatic reviews" : "Resume automatic reviews"}
-              aria-controls="testimonial-track"
-              onClick={() => setAutoEnabled((enabled) => !enabled)}
-            >
-              {progress}
-            </button>
-          ) : progress}
+        <div className="testimonial-controls">
+          <button
+            className="testimonial-autoplay-toggle"
+            type="button"
+            aria-controls="testimonial-track"
+            onClick={() => setAutoEnabled((enabled) => !enabled)}
+          >
+            {autoEnabled ? "Pause slides" : "Resume slides"}
+          </button>
           <span className="sr-only" role="status" aria-live={rotating ? "off" : "polite"}>
             {activeIndex + 1} of {total} reviews
           </span>

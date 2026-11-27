@@ -11,26 +11,19 @@ import SiteNavigation from "./SiteNavigation";
 import SiteFooter from "./SiteFooter";
 import { Icon } from "./SiteIcons";
 import aboutImage from "@/assets/property-consultation-editorial.webp";
-import ranjanPortrait from "@/assets/testimonial-ranjan.webp";
-import anjanaPortrait from "@/assets/testimonial-anjana.webp";
-import generatedTestimonialPortrait from "@/assets/testimonial-editorial-portrait.webp";
 
 const testimonials = [
   {
     quote: "Rentals In Dholera helped us understand the property options and rental possibilities before making our decision.",
     name: "Ranjan",
-    photo: ranjanPortrait,
   },
   {
-    quote: "Through Rentals In Dholera I am getting Rental Income from my Dholera residential plot",
+    quote: "Through Rentals in Dholera I am getting Rental Income from my Dholera residential plot",
     name: "Anjana",
-    photo: anjanaPortrait,
   },
   {
-    quote: "I wanted to understand Dholera and rental opportunities before investing. Rentals In Dholera helped me gain valuable insights into the market, explore potential rental opportunities, and make a more informed investment decision.",
+    quote: "I wanted to understand Dholera and rental opportunities before investing. Rentals in Dholera helped me gain valuable insights into the market, explore potential rental opportunities, and make a more informed investment decision.",
     name: "Aakash",
-    photo: generatedTestimonialPortrait,
-    generatedPortrait: true,
   },
 ];
 
@@ -40,15 +33,15 @@ const faqs = [
     answer: "One can build a villa or other suitable rental property on a plot in Dholera and rent it out to potential tenants, including workers, professionals, employees, and others.",
   },
   {
-    question: "Does Rentals In Dholera provide villa construction support?",
-    answer: "Yes, Rentals In Dholera provides villa construction support for their plots.",
+    question: "Does Rentals in Dholera provide villa construction support?",
+    answer: "Yes, Rentals in Dholera provides villa construction support for their plots.",
   },
   {
     question: "What types of properties can be rented in Dholera?",
     answer: "Residential villas, furnished homes, fabricated homes, and other suitable properties for living can be rented in Dholera, depending on location and demand.",
   },
   {
-    question: "Does Rentals In Dholera help property owners find tenants?",
+    question: "Does Rentals in Dholera help property owners find tenants?",
     answer: "Yes, Rental In Dholera provides rental assistance by helping promote properties and connect owners with potential tenants.",
   },
   {
@@ -67,7 +60,7 @@ function SectionHeading({ id, eyebrow, title, light = false }) {
   );
 }
 
-const title = "Earn Rental Income from Your Dholera Plot | Rentals In Dholera";
+const title = "Earn Rental Income from Your Dholera Plot | Rentals in Dholera";
 const description = "Turn your Dholera plot into a rental property opportunity. Get expert support with plot selection, villa construction, and rental assistance.";
 
 export const metadata = {

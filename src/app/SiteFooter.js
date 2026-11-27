@@ -16,7 +16,7 @@ export default function SiteFooter({ ctaTitle = "Explore rental opportunities in
           />
         </div>
         <div className="footer-cta-content">
-          <h1 id="footer-cta-heading" className="section-title">{ctaTitle}</h1>
+          <h2 id="footer-cta-heading" className="section-title">{ctaTitle}</h2>
           <EnquiryActions />
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function SiteFooter({ ctaTitle = "Explore rental opportunities in
               <Icon name="instagram" /> <span>Instagram</span>
             </a>
           </nav>
-          <p>&copy; 2026 Rentals In Dholera. All rights reserved.</p>
+          <p>&copy; 2026 Rentals in Dholera. All rights reserved.</p>
         </div>
         <a className="back-top" href="#top" aria-label="Back to top"><Icon name="arrow" /></a>
       </div>

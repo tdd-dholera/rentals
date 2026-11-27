@@ -78,6 +78,7 @@
 
 .heroVisual {
   position: relative;
+  display: block;
   width: 96%;
   min-height: 190px;
   max-height: 420px;
@@ -244,8 +245,7 @@
   }
 
   .heroVisual img {
-    transform: scale(1.25);
-    transform-origin: right 20%;
+    object-position: center;
   }
 }
 
@@ -259,9 +259,13 @@
   gap: clamp(24px, 4vw, 48px);
 }
 
-.overviewAccent {
-  display: block;
-  color: #4e7738;
+.overviewTitle {
+  max-width: 830px;
+  margin: 0;
+  font-size: var(--section-heading-size);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .intro {
@@ -346,14 +350,20 @@
 
 .developments {
   --development-gap: clamp(14px, 1.8vw, 22px);
-  padding-block: clamp(32px, 4.5vw, 64px);
+  padding-block: clamp(20px, 3vw, 36px) clamp(32px, 4.5vw, 64px);
 }
 
 .developments :global(.section-heading) {
   margin-bottom: clamp(18px, 2.5vw, 32px);
 }
 
-.developments h1 {
+.developments h2 {
+  max-width: 830px;
+  margin: 0;
+  color: var(--surface-ink);
+  font-size: var(--section-heading-size);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-wrap: wrap;
 }
 
@@ -395,6 +405,7 @@
 }
 
 .featuredCard .cardMedia {
+  overflow: hidden;
   aspect-ratio: 2.25;
 }
 
@@ -484,7 +495,7 @@
   }
 }
 
-@media (min-width: 375px) and (max-width: 760px) {
+@media (min-width: 540px) and (max-width: 760px) {
   .cards {
     grid-auto-columns: 46%;
   }
@@ -504,8 +515,8 @@
 
   .featuredCard .cardMedia {
     align-self: stretch;
-    min-height: 100%;
-    aspect-ratio: 2.5;
+    min-block-size: clamp(220px, 19vw, 280px);
+    aspect-ratio: auto;
   }
 
   .card .cardMedia {
@@ -524,8 +535,86 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.socialInfrastructure {
+  padding-block: clamp(16px, 2.5vw, 28px);
+  background: #f5f4ec;
+}
+
+.socialInfrastructure h2 {
+  margin: 0 0 clamp(18px, 2.4vw, 24px);
+  color: #0c3228;
+  font-size: var(--section-heading-size);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.connectivity {
+  padding-block: clamp(20px, 3vw, 36px) clamp(40px, 6vw, 80px);
+}
+
+.connectivity h2 {
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  font-size: clamp(15px, 4.85vw, var(--section-heading-size));
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.connectivityList {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-on-light);
+  border-radius: clamp(14px, 2vw, 22px);
+  background: var(--highlight-soft);
+  list-style: none;
+}
+
+.connectivityList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.connectivityList li + li {
+  border-top: 1px solid var(--border-on-light);
+}
+
+.connectivityIcon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--highlight);
+  color: var(--surface-dark);
+  font-size: 22px;
+}
+
+.connectivityList h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.connectivityList p {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+  margin: 0;
+  font-size: var(--body-copy-size);
+  line-height: 1.55;
+}
+
+@media (min-width: 761px) {
+  .connectivityList li {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.7fr);
+    column-gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  .connectivityList p {
+    grid-column: auto;
   }
 }

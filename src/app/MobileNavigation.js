@@ -10,18 +10,13 @@ const desktopNavigation = "(min-width: 761px)";
 export default function MobileNavigation({ page }) {
   const openEnquiryForm = useEnquiryForm();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
   const navigationRef = useRef(null);
   const menuToggleRef = useRef(null);
-  const aboutToggleRef = useRef(null);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-    setAboutOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    if (!menuOpen && !aboutOpen) return;
+    if (!menuOpen) return;
 
     const desktop = window.matchMedia(desktopNavigation);
     const handleOutsidePress = (event) => {
@@ -35,18 +30,12 @@ export default function MobileNavigation({ page }) {
       document.removeEventListener("pointerdown", handleOutsidePress);
       desktop.removeEventListener("change", closeMenu);
     };
-  }, [menuOpen, aboutOpen]);
+  }, [menuOpen]);
 
   const handleKeyDown = (event) => {
-    if (event.key !== "Escape") return;
-
-    if (aboutOpen && event.target !== menuToggleRef.current) {
-      setAboutOpen(false);
-      aboutToggleRef.current?.focus();
-    } else if (menuOpen) {
-      closeMenu();
-      menuToggleRef.current?.focus();
-    }
+    if (event.key !== "Escape" || !menuOpen) return;
+    closeMenu();
+    menuToggleRef.current?.focus();
   };
 
   return (
@@ -70,13 +59,7 @@ export default function MobileNavigation({ page }) {
         {menuOpen ? <Icon name="close" /> : <span className="nav-hamburger" aria-hidden="true" />}
       </button>
       <nav className="nav-panel" id="primary-navigation" aria-label="Primary navigation" data-open={menuOpen}>
-        <NavigationLinks
-          page={page}
-          aboutOpen={aboutOpen}
-          aboutToggleRef={aboutToggleRef}
-          onToggleAbout={() => setAboutOpen(!aboutOpen)}
-          onSelect={closeMenu}
-        />
+        <NavigationLinks page={page} onSelect={closeMenu} />
         <button
           className="nav-cta cursor-pointer"
           type="button"

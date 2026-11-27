@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
 
       <footer className="policy-footer">
         <div className="shell">
-          <p>© 2026 Rentals In Dholera. All rights reserved.</p>
+          <p>© 2026 Rentals in Dholera. All rights reserved.</p>
           <Link href="/">Return to Home</Link>
         </div>
       </footer>

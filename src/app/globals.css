@@ -311,8 +311,7 @@ svg {
   width: 62px;
 }
 
-.nav-links,
-.nav-section-links {
+.nav-links {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -331,27 +330,9 @@ svg {
   text-align: start;
 }
 
-.nav-about-toggle {
-  cursor: pointer;
-}
-
-.nav-about-toggle:is([data-current="true"], [aria-expanded="true"]),
+.nav-about-link[aria-current="page"],
 .nav-links > li > .nav-tab:hover {
   color: var(--nav-accent);
-}
-
-.nav-chevron {
-  width: 8px;
-  height: 8px;
-  margin: -4px 2px 0 0;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.nav-about-toggle[aria-expanded="true"] .nav-chevron {
-  margin-top: 4px;
-  transform: rotate(225deg);
 }
 
 .nav-menu-toggle {
@@ -392,29 +373,6 @@ svg {
 
 .nav-panel[data-open="false"] {
   display: none;
-}
-
-.nav-section-links {
-  padding: 4px;
-  border-radius: 8px;
-  background: rgb(255 255 255 / 7%);
-}
-
-.nav-section-links .nav-tab {
-  font-size: 14px;
-  font-weight: 550;
-}
-
-.nav-section-links .nav-tab:hover {
-  background: rgb(255 255 255 / 9%);
-}
-
-.nav-section-icon {
-  display: grid;
-  flex: 0 0 24px;
-  place-items: center;
-  color: var(--nav-accent);
-  font-size: 20px;
 }
 
 .nav-cta {
@@ -497,64 +455,13 @@ svg {
     white-space: nowrap;
   }
 
-  .nav-about-toggle:is([data-current="true"], [aria-expanded="true"])::after {
+  .nav-about-link[aria-current="page"]::after {
     position: absolute;
     inset: auto 0 0;
     height: 2px;
     border-radius: 999px;
     background: currentColor;
     content: "";
-  }
-
-  .nav-about {
-    position: relative;
-  }
-
-  .nav-section-links {
-    position: absolute;
-    top: calc(100% + 12px);
-    left: -24px;
-    width: clamp(300px, 21vw, 358px);
-    padding: 10px 16px;
-    border-radius: 11px;
-    background: #f5f3eb;
-    color: var(--nav-green);
-    box-shadow: 0 14px 32px rgb(10 53 41 / 20%);
-  }
-
-  .nav-section-links::before {
-    position: absolute;
-    top: -7px;
-    left: 84px;
-    width: 14px;
-    height: 14px;
-    background: inherit;
-    transform: rotate(45deg);
-    content: "";
-  }
-
-  .nav-section-links li + li {
-    border-top: 1px solid rgb(10 53 41 / 10%);
-  }
-
-  .nav-section-links .nav-tab {
-    gap: 14px;
-    padding: 7px;
-    font-size: clamp(15px, 1.05vw, 18px);
-    font-weight: 650;
-  }
-
-  .nav-section-links .nav-tab:hover {
-    background: rgb(10 53 41 / 6%);
-  }
-
-  .nav-section-icon {
-    flex-basis: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background: #e8efd6;
-    color: var(--nav-green);
-    font-size: 28px;
   }
 
   .nav-cta {
@@ -1448,113 +1355,86 @@ svg {
   .testimonial-track {
     scroll-behavior: auto;
   }
+
+  .testimonial-autoplay-toggle {
+    display: none;
+  }
 }
 
 .testimonial-card {
-  --testimonial-padding: clamp(14px, 2.2vw, 24px);
   display: flex;
   min-width: 0;
   flex-direction: column;
+  gap: clamp(10px, 1.4vw, 16px);
   margin: 0;
-  overflow: hidden;
+  padding: clamp(16px, 2.3vw, 24px);
+  border: 1px solid var(--border-on-light);
   border-radius: inherit;
-  background: #f8f5ee;
+  background: linear-gradient(150deg, var(--highlight-soft), #f8f5ee 52%);
   color: var(--surface-ink);
   scroll-snap-align: start;
 }
 
-.testimonial-photo {
-  position: relative;
-  height: clamp(160px, 19vw, 180px);
+.testimonial-quote-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
   flex: none;
-  background: var(--highlight-soft);
-}
-
-.testimonial-photo img {
-  object-fit: cover;
-  object-position: center 30%;
-}
-
-.testimonial-initials {
-  display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--highlight-soft), var(--highlight));
+  padding-top: 7px;
+  border-radius: 10px;
+  background: var(--highlight);
   color: var(--surface-dark);
-}
-
-.testimonial-initials span {
-  display: grid;
-  width: 76px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--border-on-light);
-  border-radius: 50%;
-  background: var(--surface-light);
-  font: 600 28px/1 Georgia, "Times New Roman", serif;
+  font: 700 34px/1 Georgia, "Times New Roman", serif;
 }
 
 .testimonial-card .testimonial-copy {
   flex: 1;
   margin: 0;
-  padding: 12px var(--testimonial-padding) 10px;
-  font: clamp(16px, 1.7vw, 19px)/1.4 Georgia, "Times New Roman", serif;
+  font: clamp(17px, 1.7vw, 19px)/1.45 Georgia, "Times New Roman", serif;
   overflow-wrap: anywhere;
 }
 
 .testimonial-card figcaption {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2px 8px;
-  margin-inline: var(--testimonial-padding);
-  padding-block: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-on-light);
+  color: var(--surface-dark);
   font-size: 14px;
   font-weight: 700;
 }
 
-.testimonial-portrait-label {
-  color: var(--surface-dark);
-  font-size: 12px;
-  font-weight: 500;
+.testimonial-card figcaption::before {
+  width: 14px;
+  height: 2px;
+  flex: none;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
 }
 
-.testimonial-progress-row {
-  display: grid;
-  width: min(100%, 240px);
-  min-height: 44px;
-  margin-inline: auto;
-  place-items: center;
+.testimonial-controls {
+  text-align: center;
 }
 
-.testimonial-progress-toggle {
-  display: grid;
-  width: 100%;
+.testimonial-autoplay-toggle {
   min-height: 44px;
-  place-items: center;
+  padding-inline: 12px;
   border-radius: 8px;
+  color: var(--highlight);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.testimonial-progress {
-  display: block;
-  width: 100%;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--border-on-dark);
-}
-
-.testimonial-progress > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--highlight);
+.testimonial-autoplay-toggle:hover {
+  text-decoration: underline;
 }
 
 .testimonial-track:focus-visible,
-.testimonial-progress-toggle:focus-visible {
+.testimonial-autoplay-toggle:focus-visible {
   outline: 2px solid var(--highlight);
   outline-offset: 4px;
 }
@@ -1566,14 +1446,6 @@ svg {
 
   .testimonials-section .section-heading {
     margin-bottom: 10px;
-  }
-
-  .testimonial-card .testimonial-copy {
-    padding-block: 10px 8px;
-  }
-
-  .testimonial-card figcaption {
-    padding-block: 6px 10px;
   }
 }
 
@@ -1721,7 +1593,7 @@ svg {
   padding: clamp(22px, 5vw, 56px);
 }
 
-.footer-cta-content h1 {
+.footer-cta-content h2 {
   max-width: 20ch;
   margin: 0;
   font-size: clamp(28px, 4.5vw, 52px);
@@ -2761,10 +2633,6 @@ body.modal-open .floating-contact {
     padding: 12px;
     font-size: var(--body-copy-size);
     line-height: 1.45;
-  }
-
-  body:has(.process-journey[data-in-view]) .floating-contact {
-    visibility: hidden;
   }
 }
 

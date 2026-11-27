@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Icon } from "./SiteIcons";
 
-const dholeraSections = [
-  { href: "/dholera#why-dholera", label: "Dholera Smart City Overview", icon: "buildings" },
-  { href: "/dholera#major-developments", label: "Major Developments", icon: "layers" },
-];
-
-export default function NavigationLinks({ page, aboutOpen, aboutToggleRef, onToggleAbout, onSelect }) {
+export default function NavigationLinks({ page, onSelect }) {
   return (
     <ul className="nav-links">
       <li>
@@ -16,29 +10,15 @@ export default function NavigationLinks({ page, aboutOpen, aboutToggleRef, onTog
           Home
         </Link>
       </li>
-      <li className="nav-about">
-        <button
-          className="nav-tab nav-about-toggle"
-          type="button"
-          ref={aboutToggleRef}
-          aria-expanded={aboutOpen}
-          aria-controls="nav-dholera-sections"
-          data-current={page === "dholera"}
-          onClick={onToggleAbout}
+      <li>
+        <Link
+          className="nav-tab nav-about-link"
+          href="/dholera#dholera-hero"
+          aria-current={page === "dholera" ? "page" : undefined}
+          onClick={onSelect}
         >
           About Dholera
-          <span className="nav-chevron" aria-hidden="true" />
-        </button>
-        <ul className="nav-section-links" id="nav-dholera-sections" hidden={!aboutOpen}>
-          {dholeraSections.map(({ href, label, icon }) => (
-            <li key={href}>
-              <Link className="nav-tab" href={href} onClick={onSelect}>
-                <span className="nav-section-icon"><Icon name={icon} /></span>
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        </Link>
       </li>
     </ul>
   );
