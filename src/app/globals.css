@@ -1355,10 +1355,6 @@ svg {
   .testimonial-track {
     scroll-behavior: auto;
   }
-
-  .testimonial-autoplay-toggle {
-    display: none;
-  }
 }
 
 .testimonial-card {
@@ -1415,26 +1411,7 @@ svg {
   content: "";
 }
 
-.testimonial-controls {
-  text-align: center;
-}
-
-.testimonial-autoplay-toggle {
-  min-height: 44px;
-  padding-inline: 12px;
-  border-radius: 8px;
-  color: var(--highlight);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.testimonial-autoplay-toggle:hover {
-  text-decoration: underline;
-}
-
-.testimonial-track:focus-visible,
-.testimonial-autoplay-toggle:focus-visible {
+.testimonial-track:focus-visible {
   outline: 2px solid var(--highlight);
   outline-offset: 4px;
 }

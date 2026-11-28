@@ -11,7 +11,6 @@ const companies = [
     name: 'Tata Electronics',
     sector: 'Semiconductors',
     logo: 'tata-electronics.webp',
-    lightLogo: true,
     description:
       "Tata Electronics is developing a major semiconductor manufacturing plant in Dholera. The project will manufacture advanced computer chips and strengthen India's electronics and semiconductor industry."
   },
@@ -84,6 +83,7 @@ const companies = [
   },
   {
     title: 'DHL Group',
+    name: 'DHL Express',
     sector: 'Semiconductor logistics',
     logo: 'dhl-group.webp',
     description:

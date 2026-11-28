@@ -7,7 +7,7 @@ import InfrastructureShowcase from './InfrastructureShowcase'
 import CompanyCarousel from './CompanyCarousel'
 import heroImage from '@/assets/Why-Dholera.webp'
 import desktopHeroImage from '@/assets/dholera-desktop-hero.webp'
-import overviewImage from '@/assets/dholera-overview.webp'
+import locationMap from '@/assets/dholera-location-map.webp'
 import abcdBuildingImage from '@/assets/dholera-abcd-building-photo.webp'
 import waterTreatmentImage from '@/assets/dholera-wtp-photo.webp'
 import riverfrontImage from '@/assets/dholera-adhiya-river-photo.webp'
@@ -342,14 +342,17 @@ export default function DholeraPage () {
               planned with world class infrastructure, industrial zones, and
               modern urban facilities.
             </p>
-            <div className={styles.overviewMedia}>
-              <Image
-                src={overviewImage}
-                alt='Aerial view of Dholera Smart City’s road grid and landscaped plots'
-                fill
-                sizes='(min-width: 1200px) 560px, (min-width: 800px) 47vw, (min-width: 761px) calc(100vw - 40px), (min-width: 648px) 620px, calc(100vw - 28px)'
-              />
-            </div>
+            <figure className={styles.overviewMedia}>
+              <div className={styles.overviewMapFrame}>
+                <div className={styles.overviewMapCrop}>
+                  <Image
+                    src={locationMap}
+                    alt='Draft development map of Dholera SIR showing the Activation Zone, planned land uses, nearby villages, and the zoning legend.'
+                    sizes='(min-width: 1000px) 560px, (min-width: 800px) 53vw, (min-width: 520px) 560px, calc(118vw - 44px)'
+                  />
+                </div>
+              </div>
+            </figure>
           </div>
           <div className={styles.highlightsCard}>
             <h3 className={styles.highlightsTitle}>

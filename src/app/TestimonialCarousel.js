@@ -21,7 +21,6 @@ function scrollToReview(track, index, behavior = "auto") {
 export default function TestimonialCarousel({ testimonials }) {
   const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [autoEnabled, setAutoEnabled] = useState(true);
   const [allowsMotion, setAllowsMotion] = useState(false);
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -72,7 +71,7 @@ export default function TestimonialCarousel({ testimonials }) {
     };
   }, [canRotate, total]);
 
-  const rotating = canRotate && allowsMotion && autoEnabled && inView && !hovered && !focused;
+  const rotating = canRotate && allowsMotion && inView && !hovered && !focused;
 
   useEffect(() => {
     if (!rotating) return;
@@ -123,19 +122,9 @@ export default function TestimonialCarousel({ testimonials }) {
       </div>
 
       {canRotate && (
-        <div className="testimonial-controls">
-          <button
-            className="testimonial-autoplay-toggle"
-            type="button"
-            aria-controls="testimonial-track"
-            onClick={() => setAutoEnabled((enabled) => !enabled)}
-          >
-            {autoEnabled ? "Pause slides" : "Resume slides"}
-          </button>
-          <span className="sr-only" role="status" aria-live={rotating ? "off" : "polite"}>
-            {activeIndex + 1} of {total} reviews
-          </span>
-        </div>
+        <span className="sr-only" role="status" aria-live={rotating ? "off" : "polite"}>
+          {activeIndex + 1} of {total} reviews
+        </span>
       )}
     </div>
   );

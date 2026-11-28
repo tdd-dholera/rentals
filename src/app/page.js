@@ -14,7 +14,7 @@ import aboutImage from "@/assets/property-consultation-editorial.webp";
 
 const testimonials = [
   {
-    quote: "Rentals In Dholera helped us understand the property options and rental possibilities before making our decision.",
+    quote: "Rentals in Dholera helped us understand the property options and rental possibilities before making our decision.",
     name: "Ranjan",
   },
   {
@@ -22,7 +22,7 @@ const testimonials = [
     name: "Anjana",
   },
   {
-    quote: "I wanted to understand Dholera and rental opportunities before investing. Rentals in Dholera helped me gain valuable insights into the market, explore potential rental opportunities, and make a more informed investment decision.",
+    quote: "Rentals in Dholera helped me understand the Dholera real estate market, explore rental opportunities, and make a confident investment decision.",
     name: "Aakash",
   },
 ];
@@ -42,11 +42,11 @@ const faqs = [
   },
   {
     question: "Does Rentals in Dholera help property owners find tenants?",
-    answer: "Yes, Rental In Dholera provides rental assistance by helping promote properties and connect owners with potential tenants.",
+    answer: "Yes, Rental in Dholera provides rental assistance by helping promote properties and connect owners with potential tenants.",
   },
   {
-    question: "Is rental income guaranteed in Dholera?",
-    answer: "No. Rental income is not guaranteed. Returns depend on tenant demand, rental rates, occupancy, property costs and market conditions.",
+    question: "Why Invest in Dholera for Rental Opportunities?",
+    answer: "Dholera's growing industrial development and infrastructure create potential rental opportunities. Invest in a plot, build a villa, and explore rental income.",
   },
 ];
 
@@ -134,7 +134,7 @@ export default function Home() {
           <div className="about-intro-copy">
             <p className="about-intro-label">WHO WE ARE</p>
             <h1 id="about-heading" className="section-title">Making property investment simple in Dholera</h1>
-            <p>At Rental In Dholera, we help people turn their plots into rental property opportunities. From choosing the right plot to building a villa and finding potential tenants, we support you at every step. We make property investment easier and help you explore the rental potential of your property.</p>
+            <p>At Rentals in Dholera, we help people turn their plots into rental property opportunities. From choosing the right plot to building a villa and finding potential tenants, we support you at every step. We make property investment easier and help you explore the rental potential of your property.</p>
           </div>
           <Image
             className="about-intro-image"

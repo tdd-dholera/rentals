@@ -287,18 +287,39 @@
 }
 
 .overviewMedia {
-  position: relative;
-  aspect-ratio: 2.25;
-  max-height: 265px;
-  margin-top: clamp(16px, 2vw, 24px);
+  width: min(100%, 480px);
+  margin: clamp(16px, 2vw, 24px) 0 0;
+}
+
+.overviewMapFrame {
+  padding: 8px 11% 8px 8px;
   overflow: hidden;
   border-radius: 20px 10% 12% 20px;
+  background: var(--highlight-soft);
   clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
 }
 
-.overviewMedia img {
-  object-fit: cover;
-  object-position: center 35%;
+.overviewMapCrop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 850 / 1060;
+}
+
+.overviewMapCrop img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  /* Show the 850 × 1060 region starting at (270, 490) in the source map. */
+  width: calc(100% * 1131 / 850);
+  max-width: none;
+  height: auto;
+  transform: translate(-23.87%, -30.625%);
+}
+
+.overviewMedia figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
 }
 
 .highlightsCard {
